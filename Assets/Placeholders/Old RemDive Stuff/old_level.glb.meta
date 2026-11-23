@@ -1,0 +1,434 @@
+fileFormatVersion: 2
+guid: dbf17c3de06c2ce4f970a58713afa6b5
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 804e1ce4c496647cfa3f1a1134187c71, type: 3}
+  _removeEmptyRootObjects: 1
+  _scaleFactor: 1
+  _deduplicateResources: 0
+  _deduplicatedStatistics:
+    meshCountBefore: 0
+    meshCountAfter: 0
+    textureCountBefore: 0
+    textureCountAfter: 0
+  _maximumLod: 300
+  _readWriteEnabled: 1
+  _generateColliders: 0
+  _addColliders: 2
+  _swapUvs: 0
+  _generateLightmapUVs: 0
+  _importBlendShapeNames: 1
+  _blendShapeFrameWeight:
+    _option: 0
+    _multiplier: 1
+  _importNormals: 0
+  _importTangents: 0
+  _importCamera: 2
+  _importAnimations: 2
+  _mecanimHumanoidFlip: 0
+  _mecanimHumanoidClips: 0
+  _nonHumanoidRootNodeName: 
+  _addAnimatorComponent: 0
+  _animationLoopTime: 1
+  _animationLoopPose: 0
+  _animationLoopSettingsPerClip: 0
+  _importMaterials: 1
+  _enableGpuInstancing: 0
+  _texturesReadWriteEnabled: 1
+  _generateMipMaps: 1
+  _useSceneNameIdentifier: 1
+  _textureCompression: -50
+  _gltfAsset: '<b>Generator: </b>Godot Engine v4.4.1.stable.official@49a5bc7b616bd04689a2c89e89bda41f50241464
+
+    <b>Version:
+    </b>2.0
+
+    
+
+    <b>Extras: </b>
+
+'
+  optimizeGameObjects: 0
+  materials:
+  - {fileID: 4758309174586462558, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -5646530764462240107, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -7844039657895055965, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5407048100447482462, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -5907303431915111174, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1403823241750321901, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1656504992701198135, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -6451873244287128249, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -2500082566932209904, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -7415362260727354110, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -2749776355462894926, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 4318765131460972748, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -4293187417480538079, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -3158608514947798926, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -834849428242752614, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -6038564551756493060, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1512552924842561939, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 4361340483693518534, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3212563012073807813, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -4064943466414141896, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -6899099223648790932, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -3928010028853253852, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1136953195951189969, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5185338884453517623, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5259449169628953672, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -9205819195213141713, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1305991072212926149, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -3836421535592690217, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5100472295146595370, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -325612103141316990, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 8938024961439216154, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -380432686728065417, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1614359971197669450, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -3615685699215522960, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  textures:
+  - {fileID: 6983701643236107813, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 8022499087761476943, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5230624929818990856, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -2834534249764746836, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -409340629399409755, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -6477806308458343453, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 6960455510609624210, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 150502026991701941, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 2933329333178083999, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -22660439024615302, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -809988167731686972, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5743815331122784290, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 7193558952320421103, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -2275718726046256121, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3560622977116409970, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1462800502094218808, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -8506249199374065407, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 5857770040681355603, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -410426166806237867, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -158951856904712258, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1533294962236245339, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -4693632161821296697, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3429371807970130428, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3231816008251730665, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1398809005821576931, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3918481937553856798, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -1075048602946562131, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 6908938785600725566, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 1770941281840083426, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 7447590617595242940, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 2262310813696513776, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 305064967431140852, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 248801263294343577, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -8986430383834458284, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -4988078465288321395, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 8522081884232986345, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -5191237022838269363, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -6412221413536420557, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 2630230212061972160, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 1671144155582227016, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3603809541037920303, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 552580145218052467, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 2681942057187385935, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 4157648636949287632, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 3800628888648285289, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 339836679312846032, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 6281326483127516281, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: -4344967174871220851, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  - {fileID: 6438667294343379274, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+  hasSceneData: 1
+  hasAnimationData: 1
+  hasMaterialData: 1
+  hasTextureData: 1
+  animations:
+  - name: Close
+    loopTime: 1
+    loopPose: 0
+  - name: Open
+    loopTime: 1
+    loopPose: 0
+  - name: RESET
+    loopTime: 1
+    loopPose: 0
+  - name: Close2
+    loopTime: 1
+    loopPose: 0
+  - name: Open2
+    loopTime: 1
+    loopPose: 0
+  - name: RESET2
+    loopTime: 1
+    loopPose: 0
+  - name: Close3
+    loopTime: 1
+    loopPose: 0
+  - name: Open3
+    loopTime: 1
+    loopPose: 0
+  - name: RESET3
+    loopTime: 1
+    loopPose: 0
+  - name: Close4
+    loopTime: 1
+    loopPose: 0
+  - name: Open4
+    loopTime: 1
+    loopPose: 0
+  - name: RESET4
+    loopTime: 1
+    loopPose: 0
+  - name: Close5
+    loopTime: 1
+    loopPose: 0
+  - name: Open5
+    loopTime: 1
+    loopPose: 0
+  - name: RESET5
+    loopTime: 1
+    loopPose: 0
+  - name: Close6
+    loopTime: 1
+    loopPose: 0
+  - name: Open6
+    loopTime: 1
+    loopPose: 0
+  - name: RESET6
+    loopTime: 1
+    loopPose: 0
+  - name: Close7
+    loopTime: 1
+    loopPose: 0
+  - name: Open7
+    loopTime: 1
+    loopPose: 0
+  - name: RESET7
+    loopTime: 1
+    loopPose: 0
+  - name: Close8
+    loopTime: 1
+    loopPose: 0
+  - name: Open8
+    loopTime: 1
+    loopPose: 0
+  - name: RESET8
+    loopTime: 1
+    loopPose: 0
+  - name: Close9
+    loopTime: 1
+    loopPose: 0
+  - name: Open9
+    loopTime: 1
+    loopPose: 0
+  - name: RESET9
+    loopTime: 1
+    loopPose: 0
+  - name: Close10
+    loopTime: 1
+    loopPose: 0
+  - name: Open10
+    loopTime: 1
+    loopPose: 0
+  - name: RESET10
+    loopTime: 1
+    loopPose: 0
+  - name: Close11
+    loopTime: 1
+    loopPose: 0
+  - name: Open11
+    loopTime: 1
+    loopPose: 0
+  - name: RESET11
+    loopTime: 1
+    loopPose: 0
+  - name: Close12
+    loopTime: 1
+    loopPose: 0
+  - name: Open12
+    loopTime: 1
+    loopPose: 0
+  - name: RESET12
+    loopTime: 1
+    loopPose: 0
+  - name: RESET14
+    loopTime: 1
+    loopPose: 0
+  - name: cam_jump_shake
+    loopTime: 1
+    loopPose: 0
+  - name: cam_shake_shoot
+    loopTime: 1
+    loopPose: 0
+  _extensions:
+  - name: GODOT_single_root
+    supported: 1
+    used: 1
+    required: 0
+  - name: KHR_lights_punctual
+    supported: 1
+    used: 1
+    required: 0
+  - name: KHR_materials_unlit
+    supported: 1
+    used: 1
+    required: 0
+  - name: OMI_physics_body
+    supported: 1
+    used: 1
+    required: 0
+  - name: OMI_physics_shape
+    supported: 1
+    used: 1
+    required: 0
+  _textures:
+  - texture: {fileID: 6983701643236107813, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 8022499087761476943, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 5230624929818990856, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -2834534249764746836, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -409340629399409755, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -6477806308458343453, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 6960455510609624210, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 150502026991701941, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 2933329333178083999, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -22660439024615302, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -809988167731686972, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 5743815331122784290, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 7193558952320421103, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -2275718726046256121, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 3560622977116409970, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -1462800502094218808, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -8506249199374065407, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 5857770040681355603, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -410426166806237867, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -158951856904712258, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -1533294962236245339, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -4693632161821296697, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 3429371807970130428, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 3231816008251730665, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -1398809005821576931, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 3918481937553856798, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -1075048602946562131, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 6908938785600725566, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 1770941281840083426, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 7447590617595242940, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 2262310813696513776, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 305064967431140852, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 248801263294343577, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -8986430383834458284, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -4988078465288321395, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 8522081884232986345, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -5191237022838269363, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: -6412221413536420557, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 2630230212061972160, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 1671144155582227016, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: 3603809541037920303, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 552580145218052467, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 2681942057187385935, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 4157648636949287632, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 3800628888648285289, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 339836679312846032, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 6281326483127516281, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  - texture: {fileID: -4344967174871220851, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  - texture: {fileID: 6438667294343379274, guid: dbf17c3de06c2ce4f970a58713afa6b5, type: 3}
+    shouldBeLinear: 1
+    shouldBeNormalMap: 1
+  _mainAssetIdentifier: scenes/Scene
+  _importPlugins: []
