@@ -29,3 +29,4 @@ MonoBehaviour:
   bulletHolePrefab: {fileID: 5417100742186292608, guid: f16d9b5ab15f05c488c850be4b7a83ed, type: 3}
   heldPosition: {x: 1.22, y: 0.25, z: 0.24}
   heldEulerRotation: {x: 90, y: 0, z: 0}
+  heldScale: {x: 1, y: 2, z: 1}

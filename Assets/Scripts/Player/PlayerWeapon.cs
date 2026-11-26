@@ -220,6 +220,7 @@ public class PlayerWeapon : MonoBehaviour
         currWeaponPrefab = Instantiate(CurrWeapon.Base.BasePrefab, transform);
         currWeaponPrefab.transform.localPosition = CurrWeapon.Base.HeldPosition;
         currWeaponPrefab.transform.localRotation = Quaternion.Euler(CurrWeapon.Base.HeldEulerRotation);
+        currWeaponPrefab.transform.localScale = CurrWeapon.Base.HeldScale;
         currWeaponPrefab.SetActive(false);
         SetLayerRecursive(currWeaponPrefab, LayerMask.NameToLayer("Weapon"));
         if(playerController != null) 
@@ -328,7 +329,7 @@ public class PlayerWeapon : MonoBehaviour
             Vector3 direction = CurrWeapon.GetSpreadDirection(forward);
             Debug.DrawRay(origin, direction * 50f, Color.red, 1f);
 
-            if (Physics.Raycast(origin, direction, out RaycastHit hit, 50f, shootRaycastMask))
+            if (Physics.Raycast(origin, direction, out RaycastHit hit, 50f, shootRaycastMask, QueryTriggerInteraction.Ignore))
             {
                 if (hit.collider.CompareTag("Enemy"))
                 {

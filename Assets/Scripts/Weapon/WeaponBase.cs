@@ -32,6 +32,7 @@ public class WeaponBase : ScriptableObject
     [Header("Held Pose")]
     [SerializeField] Vector3 heldPosition;
     [SerializeField] Vector3 heldEulerRotation;
+    [SerializeField] Vector3 heldScale = new Vector3(1,1,1);
 
 
     public string Name => weaponName;
@@ -51,4 +52,5 @@ public class WeaponBase : ScriptableObject
     public float ProjectileLifetime => projectileLifetime;
     public Vector3 HeldPosition => heldPosition;
     public Vector3 HeldEulerRotation => heldEulerRotation;
+    public Vector3 HeldScale => heldScale;
 }

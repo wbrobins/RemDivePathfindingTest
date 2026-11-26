@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 8261770425116128632}
   - component: {fileID: 4914538857131104180}
   - component: {fileID: 7714409725273983831}
+  - component: {fileID: 2160974348834418896}
   m_Layer: 3
   m_Name: CSGBox3D2
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -86,6 +87,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2160974348834418896
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 820454733866567525}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 576818903993012370, guid: b415507f4ba0a424aafcf48c00c2674f, type: 3}
 --- !u!1 &1087931921195591528
 GameObject:
   m_ObjectHideFlags: 0
@@ -153,9 +176,10 @@ GameObject:
   - component: {fileID: 6633756972450905628}
   - component: {fileID: 1623278074888284018}
   - component: {fileID: 4802221166864041940}
+  - component: {fileID: 2561354223508801411}
   m_Layer: 3
   m_Name: CSGBox3D25
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -228,6 +252,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &2561354223508801411
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3169770875589536583}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7159114728099773685, guid: b415507f4ba0a424aafcf48c00c2674f, type: 3}
 --- !u!1 &3296944234726901918
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,7 +284,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1064487685454427488}
   - component: {fileID: 257241888949010608}
-  - component: {fileID: 7468268742371980381}
   - component: {fileID: 3961439652446917952}
   - component: {fileID: 6693404248918970302}
   m_Layer: 3
@@ -278,28 +323,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 5240602540721482386}
   audioSource: {fileID: 6693404248918970302}
-  boxCollider: {fileID: 7468268742371980381}
---- !u!65 &7468268742371980381
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3296944234726901918}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.2683716, y: 2.3558533, z: 0.1721086}
-  m_Center: {x: 0.0218184, y: 0.6779269, z: -0.003086485}
+  boxCollider: {fileID: 0}
+  locked: 0
 --- !u!65 &3961439652446917952
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -429,9 +454,10 @@ GameObject:
   - component: {fileID: 3603590041133396896}
   - component: {fileID: 4028327347509090105}
   - component: {fileID: 6328864049531828776}
+  - component: {fileID: 919433197814397706}
   m_Layer: 3
   m_Name: CSGBox3D23
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -504,6 +530,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &919433197814397706
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4077534879237227748}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3165783739154024506, guid: b415507f4ba0a424aafcf48c00c2674f, type: 3}
 --- !u!1 &5189551762435235752
 GameObject:
   m_ObjectHideFlags: 0
@@ -581,9 +629,10 @@ GameObject:
   - component: {fileID: 2704952945059401107}
   - component: {fileID: 8476454167114154686}
   - component: {fileID: 1271993937794718043}
+  - component: {fileID: 785190554340632909}
   m_Layer: 3
   m_Name: CSGBox3D4
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -656,3 +705,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &785190554340632909
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8843282524954589351}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 9051892992655394355, guid: b415507f4ba0a424aafcf48c00c2674f, type: 3}
