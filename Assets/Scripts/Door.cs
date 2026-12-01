@@ -7,8 +7,17 @@ public class Door : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private BoxCollider boxCollider;
     [SerializeField] private bool locked = false;
+    [SerializeField] private Light onLight;
 
     private Coroutine routine;
+
+    void Start()
+    {
+        if (locked && onLight != null)
+        {
+            onLight.enabled = false;
+        }
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -45,5 +54,23 @@ public class Door : MonoBehaviour
 
         //boxCollider.enabled = false;
         routine = null;
+    }
+
+    public void Unlock()
+    {
+        locked = false;
+        if (onLight != null)
+        {
+            onLight.enabled = true;
+        }
+    }
+
+    public void Lock()
+    {
+        locked = true;
+        if (onLight != null)
+        {
+            onLight.enabled = false;
+        }
     }
 }

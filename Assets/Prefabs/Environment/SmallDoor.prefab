@@ -325,6 +325,7 @@ MonoBehaviour:
   audioSource: {fileID: 6693404248918970302}
   boxCollider: {fileID: 0}
   locked: 0
+  onLight: {fileID: 0}
 --- !u!65 &3961439652446917952
 BoxCollider:
   m_ObjectHideFlags: 0
