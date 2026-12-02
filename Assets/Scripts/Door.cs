@@ -72,5 +72,7 @@ public class Door : MonoBehaviour
         {
             onLight.enabled = false;
         }
+        animator.ResetTrigger("Open");
+        animator.SetTrigger("Close");
     }
 }

@@ -1,0 +1,93 @@
+fileFormatVersion: 2
+guid: 143d9cc36815e9f49b2e29e5bcddb6d7
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 804e1ce4c496647cfa3f1a1134187c71, type: 3}
+  _removeEmptyRootObjects: 1
+  _scaleFactor: 1
+  _deduplicateResources: 0
+  _deduplicatedStatistics:
+    meshCountBefore: 0
+    meshCountAfter: 0
+    textureCountBefore: 0
+    textureCountAfter: 0
+  _maximumLod: 300
+  _readWriteEnabled: 1
+  _generateColliders: 0
+  _addColliders: 0
+  _swapUvs: 0
+  _generateLightmapUVs: 0
+  _importBlendShapeNames: 1
+  _blendShapeFrameWeight:
+    _option: 0
+    _multiplier: 1
+  _importNormals: 0
+  _importTangents: 0
+  _importCamera: 2
+  _importAnimations: 2
+  _mecanimHumanoidFlip: 0
+  _mecanimHumanoidClips: 0
+  _nonHumanoidRootNodeName: 
+  _addAnimatorComponent: 0
+  _animationLoopTime: 0
+  _animationLoopPose: 0
+  _animationLoopSettingsPerClip: 0
+  _importMaterials: 1
+  _enableGpuInstancing: 0
+  _texturesReadWriteEnabled: 1
+  _generateMipMaps: 1
+  _useSceneNameIdentifier: 1
+  _textureCompression: -50
+  _gltfAsset: '<b>Generator: </b>Godot Engine v4.4.1.stable.official@49a5bc7b616bd04689a2c89e89bda41f50241464
+
+    <b>Version:
+    </b>2.0
+
+    
+
+    <b>Extras: </b>
+
+'
+  optimizeGameObjects: 0
+  materials:
+  - {fileID: 4758309174586462558, guid: 143d9cc36815e9f49b2e29e5bcddb6d7, type: 3}
+  textures:
+  - {fileID: 6983701643236107813, guid: 143d9cc36815e9f49b2e29e5bcddb6d7, type: 3}
+  hasSceneData: 1
+  hasAnimationData: 1
+  hasMaterialData: 1
+  hasTextureData: 1
+  animations:
+  - name: Close
+    loopTime: 1
+    loopPose: 0
+  - name: Open
+    loopTime: 1
+    loopPose: 0
+  - name: RESET
+    loopTime: 1
+    loopPose: 0
+  _extensions:
+  - name: GODOT_single_root
+    supported: 1
+    used: 1
+    required: 0
+  - name: OMI_physics_body
+    supported: 1
+    used: 1
+    required: 0
+  - name: OMI_physics_shape
+    supported: 1
+    used: 1
+    required: 0
+  _textures:
+  - texture: {fileID: 6983701643236107813, guid: 143d9cc36815e9f49b2e29e5bcddb6d7, type: 3}
+    shouldBeLinear: 0
+    shouldBeNormalMap: 0
+  _mainAssetIdentifier: scenes/Scene
+  _importPlugins: []

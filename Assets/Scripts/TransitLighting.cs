@@ -47,7 +47,7 @@ public class TransitLighting : MonoBehaviour
         RenderSettings.fogMode = FogMode.ExponentialSquared;
         RenderSettings.fogColor = nightFogColor;
         RenderSettings.fogDensity = nightFogDensity;
-        cam.clearFlags = CameraClearFlags.SolidColor;
+        //cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = nightFogColor;
         sun.intensity = nightSunIntensity;
     }

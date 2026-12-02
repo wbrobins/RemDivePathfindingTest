@@ -10,6 +10,7 @@ public class SpawnManager : MonoBehaviour
     [SerializeField, TextArea(3,10)] private string tText; 
     private PlayerController player;
     private TutorialHandler tutorialHandler;
+    private bool started;
 
     private readonly List<EnemyBehavior> alive = new List<EnemyBehavior>();
 
@@ -21,8 +22,15 @@ public class SpawnManager : MonoBehaviour
         tutorialHandler = GameObject.Find("TutorialHandler").GetComponent<TutorialHandler>();
         if (autoStart)
         {
-            StartCoroutine(RunWaves());
+            StartWaves();
         }
+    }
+
+    public void StartWaves()
+    {
+        if (started) return;
+        started = true;
+        StartCoroutine(RunWaves());
     }
 
     private IEnumerator RunWaves()

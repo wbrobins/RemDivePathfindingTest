@@ -31,11 +31,14 @@ public class TrainMotion : MonoBehaviour
     Vector3 finalPos;      //LevelRoot's authored position
     float brakeT;
     bool braking;
+    Rigidbody[] props;
+    bool[] wasKinematic;
 
     void Awake()
     {
         dir = scrollDirection.normalized;
-        finalPos = levelRb.position;           //where you built the level
+        finalPos = levelRb.position;           //where the level is built
+        FreezeProps();  
         levelRb.gameObject.SetActive(false);   //hidden until the event
         trails = new TrailRenderer[loopingScenery.Length];
         for (int i = 0; i < loopingScenery.Length; i++)
@@ -60,6 +63,7 @@ public class TrainMotion : MonoBehaviour
                 Stopped = true;
                 Speed01 = 0f;
                 if (trainLoop) trainLoop.Stop();
+                ReleaseProps();
                 onStopped?.Invoke();
             }
         }
@@ -115,6 +119,33 @@ public class TrainMotion : MonoBehaviour
 
         if (brakeSfx) brakeSfx.Play();
         onBrakeStarted?.Invoke();
+    }
+
+    void FreezeProps()
+    {
+        var all = levelRb.GetComponentsInChildren<Rigidbody>(true); //true = include inactive
+        var list = new System.Collections.Generic.List<Rigidbody>();
+        foreach (var rb in all)
+            if (rb != levelRb) list.Add(rb);
+
+        props = list.ToArray();
+        wasKinematic = new bool[props.Length];
+
+        for (int i = 0; i < props.Length; i++)
+        {
+            wasKinematic[i] = props[i].isKinematic;   //remember what was already kinematic
+            props[i].isKinematic = true;
+        }
+    }
+
+    void ReleaseProps()
+    {
+        for (int i = 0; i < props.Length; i++)
+        {
+            if (wasKinematic[i]) continue;            //leave originally-kinematic items alone
+            props[i].isKinematic = false;
+            props[i].Sleep();                      
+        }
     }
 
     IEnumerator BrakeCoroutine()
