@@ -11,6 +11,12 @@ public class TrainMotion : MonoBehaviour
     [SerializeField] float wrapDistance = 80f;
     [SerializeField] float cruiseSpeed = 40f;
 
+    [Header("Departure")]
+    [SerializeField] float departDelay = 2f;       //time between the trigger and moving
+    [SerializeField] float departDuration = 12f;
+    [SerializeField] float departDistance = 300f;
+    [SerializeField] AudioSource departSfx;
+
     [Header("Level")]
     [SerializeField] Rigidbody levelRb;        //kinematic Rigidbody on LevelRoot
     [SerializeField] float brakeDuration = 20f;
@@ -21,9 +27,12 @@ public class TrainMotion : MonoBehaviour
 
     public UnityEvent onBrakeStarted;
     public UnityEvent onStopped;               //enable enemies, doors, music, etc.
+    public UnityEvent onDepartStarted;         //close doors, disable enemies, fade lighting back to night
+    public UnityEvent onDeparted; 
 
     public float Speed01 { get; private set; } = 1f;
     public bool Stopped { get; private set; }
+    public bool Departed { get; private set; }
     public Vector3 ScrollDir => dir;
     public float CurrentSpeed => cruiseSpeed * Speed01;
 
@@ -31,6 +40,9 @@ public class TrainMotion : MonoBehaviour
     Vector3 finalPos;      //LevelRoot's authored position
     float brakeT;
     bool braking;
+    bool departRequested;
+    bool departing;
+    float departT;
     Rigidbody[] props;
     bool[] wasKinematic;
 
@@ -68,6 +80,21 @@ public class TrainMotion : MonoBehaviour
             }
         }
 
+        if (departing && !Departed)
+        {
+            departT += Time.deltaTime;
+            float u = Mathf.Clamp01(departT / departDuration);
+            Speed01 = u;                               // linear ramp = constant acceleration
+
+            if (u >= 1f)
+            {
+                Departed = true;
+                Speed01 = 1f;
+                levelRb.gameObject.SetActive(false);   // it's ~240 units away by now, so fog should hide this
+                onDeparted?.Invoke();
+            }
+        }
+
         //scenery
         Vector3 step = dir * (cruiseSpeed * Speed01 * Time.deltaTime);
         for (int i = 0; i < loopingScenery.Length; i++)
@@ -92,18 +119,26 @@ public class TrainMotion : MonoBehaviour
 
         if (trainLoop && !Stopped)
         {
-            trainLoop.pitch = Mathf.Lerp(0.6f, 1.1f, Speed01);
-            trainLoop.volume = Mathf.Lerp(0.3f, 1f, Speed01);
+            trainLoop.pitch = Mathf.Lerp(.6f, 1.1f, Speed01);
+            trainLoop.volume = Mathf.Lerp(.01f, .05f, Speed01);
         }
     }
 
     void FixedUpdate()
     {
+        if (departing && !Departed)
+        {
+            //distance traveled so far = (v * T / 2) * u^2, the mirror of the braking curve
+            float u = Mathf.Clamp01(departT / departDuration);
+            float traveled = cruiseSpeed * departDuration * 0.5f * u * u;
+            levelRb.MovePosition(finalPos + dir * traveled);
+            return;
+        }
+
         if (!braking) return;
 
-        //distance still to travel = (v0 * T / 2) * (1 - u)^2
-        float u = Mathf.Clamp01(brakeT / brakeDuration);
-        float remaining = cruiseSpeed * brakeDuration * 0.5f * (1f - u) * (1f - u);
+        float ub = Mathf.Clamp01(brakeT / brakeDuration);
+        float remaining = cruiseSpeed * brakeDuration * 0.5f * (1f - ub) * (1f - ub);
         levelRb.MovePosition(finalPos - dir * remaining);
     }
 
@@ -119,6 +154,20 @@ public class TrainMotion : MonoBehaviour
 
         if (brakeSfx) brakeSfx.Play();
         onBrakeStarted?.Invoke();
+    }
+
+    public void BeginDeparting()
+    {
+        if (departRequested || !Stopped) return;   //can only depart after arriving
+        departRequested = true;
+        onDepartStarted?.Invoke();
+        StartCoroutine(DepartRoutine());
+    }
+
+    public void BeginDepartingAway()
+    {
+        onDepartStarted?.Invoke();
+        StartCoroutine(DepartAwayRoutine());
     }
 
     void FreezeProps()
@@ -152,5 +201,46 @@ public class TrainMotion : MonoBehaviour
     {
         yield return new WaitForSeconds(10);
         BeginBraking();
+    }
+
+    IEnumerator DepartRoutine()
+    {
+        yield return new WaitForSeconds(departDelay);
+
+        braking = false;     //otherwise the braking block in Update would re-trigger
+        Stopped = false;     //lets the engine audio update again
+        departT = 0f;
+
+        FreezeProps();       //loose items would otherwise be left behind as the level slides away
+
+        if (trainLoop) trainLoop.Play();
+        if (departSfx) departSfx.Play();
+        departing = true;
+    }
+
+    IEnumerator DepartAwayRoutine()
+    {
+        yield return new WaitForSeconds(departDelay);
+
+        Vector3 start = transform.position;
+        Vector3 travelDir = -dir;
+        float t = 0f;
+        while(t < departDuration)
+        {
+            t += Time.deltaTime;
+            float u = Mathf.Clamp01(t / departDuration);
+
+            transform.position = start + travelDir * (departDistance * u * u);
+
+            if (trainLoop)
+            {
+                trainLoop.pitch = Mathf.Lerp(.6f, 1.1f, u);
+                trainLoop.volume = Mathf.Lerp(.01f, .05f, u);
+            }
+            yield return null;
+        }
+
+        onDeparted?.Invoke();
+        gameObject.SetActive(false);
     }
 }

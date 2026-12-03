@@ -8,7 +8,8 @@ public class CheckForEnemies : MonoBehaviour
     [Tooltip("Tick if a SpawnManager will call SetSpawningFinished(). Untick for scenes with only pre-placed enemies.")]
     [SerializeField] bool waitForSpawner = true;
     [SerializeField, TextArea(3,10)] private string tText;
-    private TutorialHandler tutorialHandler;
+    //private TutorialHandler tutorialHandler;
+    [SerializeField] private bool checkEnabled = false;
 
     bool spawningFinished;
     bool fired;
@@ -19,10 +20,21 @@ public class CheckForEnemies : MonoBehaviour
 
     void Start()
     {
-        tutorialHandler = GameObject.Find("TutorialHandler").GetComponent<TutorialHandler>();
+        //tutorialHandler = GameObject.Find("TutorialHandler").GetComponent<TutorialHandler>();
         player = GameObject.Find("Player").GetComponent<PlayerController>();
         //start runs after every OnEnable in the scene, so Active is already populated
         spawningFinished = !waitForSpawner;
+        if(checkEnabled)
+        {
+            Check();
+            player.UpdateAlertText("Enemies remaining: " + EnemyBehavior.Active.Count.ToString());
+        }
+        
+    }
+
+    public void StartChecking()
+    {
+        checkEnabled = true;
         Check();
         player.UpdateAlertText("Enemies remaining: " + EnemyBehavior.Active.Count.ToString());
     }
@@ -35,6 +47,7 @@ public class CheckForEnemies : MonoBehaviour
 
     void HandleEnemyRemoved(EnemyBehavior enemy)
     {
+        if(checkEnabled == false) return;
         Check();
         player.UpdateAlertText("Enemies remaining: " + EnemyBehavior.Active.Count.ToString());
     }
@@ -51,8 +64,8 @@ public class CheckForEnemies : MonoBehaviour
 
     public void DisplayFinalText()
     {
-        tutorialHandler.goToLink = true;
-        tutorialHandler.DisplayTutorial(tText);
+        //tutorialHandler.goToLink = true;
+        //tutorialHandler.DisplayTutorial(tText);
     }
 }
 

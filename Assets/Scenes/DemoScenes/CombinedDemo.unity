@@ -2578,78 +2578,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1458464092}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &364580615
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 266.22693
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 136.00446
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -3.9897804
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2924222853187321112, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: text
-      value: 'For this final demo, your task is simple:
-
-        Find and kill all
-        the enemies. Good luck!'
-      objectReference: {fileID: 0}
-    - target: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: nextScene
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: surveyLink
-      value: https://docs.google.com/forms/d/e/1FAIpQLScTMu7H5aXRk_DIQmpT0rhhdx_qxTGVNoAGPCWn3arT1RwPfA/viewform?usp=publish-editor
-      objectReference: {fileID: 0}
-    - target: {fileID: 5084014655599920690, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
-      propertyPath: m_Name
-      value: TutorialHandler
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
 --- !u!114 &379654804 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1005306977153227476, guid: 694f68422eab9024d865882ad80064cd, type: 3}
@@ -3968,19 +3896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onAllEnemiesDefeated:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1252757022}
-        m_TargetAssemblyTypeName: CheckForEnemies, Assembly-CSharp
-        m_MethodName: DisplayFinalText
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   waitForSpawner: 0
   tText: 'Good job getting through the demo!
 
@@ -5638,7 +5554,6 @@ SceneRoots:
   - {fileID: 1405483800}
   - {fileID: 1526345175}
   - {fileID: 312920546}
-  - {fileID: 364580615}
   - {fileID: 1252757023}
   - {fileID: 1665097760}
   - {fileID: 191433057}

@@ -8,6 +8,8 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private List<Wave> waves = new List<Wave>();
     [SerializeField] private bool autoStart = true;
     [SerializeField, TextArea(3,10)] private string tText; 
+    [SerializeField] private bool updateWaveText = true;
+    [SerializeField] private GameObject enemyParent;
     private PlayerController player;
     private TutorialHandler tutorialHandler;
     private bool started;
@@ -39,7 +41,10 @@ public class SpawnManager : MonoBehaviour
         {
             Wave wave = waves[i];
 
-            player.UpdateAlertText("Wave: " + (i+1).ToString() + "/" + waves.Count.ToString());
+            if(updateWaveText)
+            {
+                player.UpdateAlertText("Wave: " + (i+1).ToString() + "/" + waves.Count.ToString());
+            }
 
             foreach (EnemySpawn spawn in wave.spawns)
             {
@@ -64,7 +69,6 @@ public class SpawnManager : MonoBehaviour
         
         Debug.Log("All waves defeated!");
         onAllWavesDefeated?.Invoke();
-        DisplayText();
     }
 
     public void DisplayText()
@@ -83,21 +87,32 @@ public class SpawnManager : MonoBehaviour
 
     private EnemyBehavior Spawn(EnemySpawn spawn)
     {
-        Vector3 pos = spawn.position;
+        // Treat spawn.position as local to enemyParent if there is one, otherwise world
+        Vector3 pos = enemyParent != null
+            ? enemyParent.transform.TransformPoint(spawn.position)
+            : spawn.position;
 
-        if (spawn.snapToNavMesh && NavMesh.SamplePosition(pos, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+        if (spawn.snapToNavMesh)
         {
-            pos = hit.position;
+            if (NavMesh.SamplePosition(pos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+            {
+                pos = hit.position;
+            }
+            else
+            {
+                Debug.LogWarning($"No NavMesh within range of {pos} for {spawn.prefab.name}. " +
+                                "Check the position or that the NavMesh is baked.", this);
+            }
         }
 
-        EnemyBehavior enemy = Instantiate(spawn.prefab, pos, Quaternion.identity);
+        Transform parent = enemyParent != null ? enemyParent.transform : null;
+        EnemyBehavior enemy = Instantiate(spawn.prefab, pos, spawn.rotation, parent);
 
         if (spawn.dataOverride != null)
         {
             enemy.SetUp(new Enemy(spawn.dataOverride));
         }
 
-        enemy.transform.rotation = spawn.rotation;
         enemy.aggroOnSpawn = spawn.aggroOnSpawn;
 
         alive.Add(enemy);
