@@ -661,8 +661,15 @@ public class PlayerController : MonoBehaviour
         healthBar2.SetHealth(hp, 10);
         if(hp <= 0)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            TeleportToLastCheckpoint();
         }
+    }
+
+    public void SetToMaxHP()
+    {
+        hp = maximumHp;
+        healthBar.SetHealth(hp, 10);
+        healthBar2.SetHealth(hp, 10);
     }
 
     public GameObject GetCamera()

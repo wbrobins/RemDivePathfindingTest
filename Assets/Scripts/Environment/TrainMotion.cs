@@ -11,6 +11,9 @@ public class TrainMotion : MonoBehaviour
     [SerializeField] float wrapDistance = 80f;
     [SerializeField] float cruiseSpeed = 40f;
 
+    [Header("Braking visibility")]
+    [SerializeField] bool hideRightSideOnBrake = true;
+
     [Header("Departure")]
     [SerializeField] float departDelay = 2f;       //time between the trigger and moving
     [SerializeField] float departDuration = 12f;
@@ -45,6 +48,11 @@ public class TrainMotion : MonoBehaviour
     float departT;
     Rigidbody[] props;
     bool[] wasKinematic;
+    float[] wraps;
+    bool[] resetOnBrake;
+    Vector3[] startPos;
+    bool[] stayOnDepartAway;
+    bool[] frozen;
 
     void Awake()
     {
@@ -53,8 +61,21 @@ public class TrainMotion : MonoBehaviour
         FreezeProps();  
         levelRb.gameObject.SetActive(false);   //hidden until the event
         trails = new TrailRenderer[loopingScenery.Length];
+        wraps = new float[loopingScenery.Length];
+        resetOnBrake = new bool[loopingScenery.Length];
+        startPos = new Vector3[loopingScenery.Length];
+        stayOnDepartAway = new bool[loopingScenery.Length];
+        frozen = new bool[loopingScenery.Length];
+
         for (int i = 0; i < loopingScenery.Length; i++)
+        {
             trails[i] = loopingScenery[i].GetComponentInChildren<TrailRenderer>();
+            var o = loopingScenery[i].GetComponent<WrapOverride>();
+            wraps[i] = o ? o.wrapDistance : wrapDistance;
+            resetOnBrake[i] = o && o.resetOnBrake;
+            startPos[i] = loopingScenery[i].position;
+            stayOnDepartAway[i] = o && o.stayOnDepartAway;
+        }
     }
 
     void Start()
@@ -75,6 +96,7 @@ public class TrainMotion : MonoBehaviour
                 Stopped = true;
                 Speed01 = 0f;
                 if (trainLoop) trainLoop.Stop();
+                ResetScenery();
                 ReleaseProps();
                 onStopped?.Invoke();
             }
@@ -99,15 +121,19 @@ public class TrainMotion : MonoBehaviour
         Vector3 step = dir * (cruiseSpeed * Speed01 * Time.deltaTime);
         for (int i = 0; i < loopingScenery.Length; i++)
         {
+            if (frozen[i]) continue;
+            
             Transform item = loopingScenery[i];
             item.position += step;
 
-            if (Vector3.Dot(item.position - transform.position, dir) > wrapDistance)
+            float w = wraps[i];
+
+            if (Vector3.Dot(item.position - transform.position, dir) > w)
             {
                 var trail = trails[i];
                 if (trail) trail.emitting = false;
 
-                item.position -= dir * wrapDistance * 2f;
+                item.position -= dir * w * 2f;
 
                 if (trail)
                 {
@@ -147,6 +173,8 @@ public class TrainMotion : MonoBehaviour
         if (braking) return;
         braking = true;
 
+        if (hideRightSideOnBrake) HideSceneryOnRight();
+
         float startOffset = cruiseSpeed * brakeDuration * 0.5f;
         levelRb.position = finalPos - dir * startOffset;
         levelRb.transform.position = levelRb.position;   //so it's correct on the frame it activates
@@ -166,6 +194,7 @@ public class TrainMotion : MonoBehaviour
 
     public void BeginDepartingAway()
     {
+        PinScenery();
         onDepartStarted?.Invoke();
         StartCoroutine(DepartAwayRoutine());
     }
@@ -194,6 +223,55 @@ public class TrainMotion : MonoBehaviour
             if (wasKinematic[i]) continue;            //leave originally-kinematic items alone
             props[i].isKinematic = false;
             props[i].Sleep();                      
+        }
+    }
+
+    void HideSceneryOnRight()
+    {
+        for (int i = 0; i < loopingScenery.Length; i++)
+        {
+            var item = loopingScenery[i];
+            if (!item) continue;
+
+            //positive = right of the train, negative = left
+            float side = Vector3.Dot(item.position - transform.position, transform.right);
+            if (side <= 0f) continue;
+
+            foreach (var r in item.GetComponentsInChildren<Renderer>(true))
+                r.enabled = false;   //TrailRenderer is a Renderer too, so trails hide as well
+        }
+    }
+
+    void ResetScenery()
+    {
+        for (int i = 0; i < loopingScenery.Length; i++)
+        {
+            if (!resetOnBrake[i]) continue;
+
+            var trail = trails[i];
+            if (trail) trail.emitting = false;
+
+            loopingScenery[i].position = startPos[i];
+
+            if (trail)
+            {
+                trail.Clear();
+                trail.emitting = true;
+            }
+        }
+    }
+
+    void PinScenery()
+    {
+        for (int i = 0; i < loopingScenery.Length; i++)
+        {
+            if (!stayOnDepartAway[i]) continue;
+
+            var item = loopingScenery[i];
+            if (item.IsChildOf(transform))
+                item.SetParent(null, true);   // true = keep world position
+
+            frozen[i] = true;
         }
     }
 

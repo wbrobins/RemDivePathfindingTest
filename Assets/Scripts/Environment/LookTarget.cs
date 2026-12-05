@@ -9,6 +9,11 @@ public class LookTarget : MonoBehaviour
     [SerializeField] private float lookDistance = 10f;
     public float LookDistance => lookDistance;
 
+    void Awake()
+    {
+        prompt.gameObject.SetActive(false);
+    }
+
     void Start()
     {
         promptText.text = promptMessage;
