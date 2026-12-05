@@ -59,7 +59,7 @@ public class TrainMotion : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(BrakeCoroutine());
+        //StartCoroutine(BrakeCoroutine());
     }
 
     void Update()

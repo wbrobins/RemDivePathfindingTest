@@ -30,9 +30,9 @@ public class PlayerHand : MonoBehaviour
 
                 Debug.DrawRay(origin, direction * 10f, Color.yellow, 1f);
 
-                if(Physics.Raycast(origin, direction, out RaycastHit hit, 10f))
+                if (Physics.Raycast(origin, direction, out RaycastHit hit, 10f))
                 {
-                    if(hit.collider.TryGetComponent(out CarryableBehavior carryable))
+                    if (hit.collider.TryGetComponent(out CarryableBehavior carryable))
                     {
                         weaponRenderer = playerWeaponObj.transform.GetChild(0).gameObject;
                         weaponRenderer.SetActive(false);
@@ -40,7 +40,12 @@ public class PlayerHand : MonoBehaviour
                         currentCarryable.Pickup(transform);
                         carrying = true;
                     }
-                } 
+                    else
+                    {
+                        WorldButton button = hit.collider.GetComponentInParent<WorldButton>();
+                        if (button != null) button.Press();
+                    }
+                }
             }
             else if (carrying && currentCarryable != null)
             {

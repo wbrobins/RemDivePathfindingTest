@@ -7,6 +7,12 @@ public class Billboard : MonoBehaviour
 
     private Camera cam;
 
+    void Awake()
+    {
+        if (followTarget == null) followTarget = transform.parent;
+        transform.SetParent(null, true);
+    }
+
     void Start() => cam = Camera.main;
 
     void LateUpdate()

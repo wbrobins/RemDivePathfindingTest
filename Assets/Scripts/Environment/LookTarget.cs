@@ -19,4 +19,9 @@ public class LookTarget : MonoBehaviour
     {
         prompt.gameObject.SetActive(show);
     }
+
+    public void SetMessage(string pText)
+    {
+        promptText.text = pText;
+    }
 }
