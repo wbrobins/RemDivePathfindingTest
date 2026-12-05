@@ -17,7 +17,7 @@ MonoBehaviour:
   damage: 1
   maxBarrelAmmo: 6
   maxTotalAmmo: 48
-  basePrefab: {fileID: 2932640980190783236, guid: 01fdab2e3c9dde44191c95c192b204ed, type: 3}
+  basePrefab: {fileID: 919132149155446097, guid: a4aa57d247c87f64f867ac7e4cd7c2a5, type: 3}
   fireSound: {fileID: 8300000, guid: 494085569d9b8fa4e8e168f5eb1ff800, type: 3}
   pelletsPerShot: 6
   spreadAngle: 15
@@ -28,5 +28,5 @@ MonoBehaviour:
   projectileLifetime: 5
   bulletHolePrefab: {fileID: 5417100742186292608, guid: f16d9b5ab15f05c488c850be4b7a83ed, type: 3}
   heldPosition: {x: 0, y: 0, z: 0}
-  heldEulerRotation: {x: 0, y: 0, z: 0}
-  heldScale: {x: 1, y: 1, z: 1}
+  heldEulerRotation: {x: 270, y: 180, z: 0}
+  heldScale: {x: 20, y: 20, z: 20}

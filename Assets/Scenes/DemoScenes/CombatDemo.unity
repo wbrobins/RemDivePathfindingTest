@@ -454,7 +454,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   onAllEnemiesDefeated:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1880426510}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: UpdateAlertText
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1716938237}
+        m_TargetAssemblyTypeName: TutorialHandler, Assembly-CSharp
+        m_MethodName: GoToLink
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1716938237}
+        m_TargetAssemblyTypeName: TutorialHandler, Assembly-CSharp
+        m_MethodName: DisplayTutorial
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Good job on completing the demo. Click the button to
+            open the survey in your browser.
+          m_BoolArgument: 0
+        m_CallState: 2
   waitForSpawner: 0
   tText: 'Good job getting through the demo!
 
@@ -8521,19 +8558,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
       propertyPath: text
-      value: 'Welcome to the combat portion of the demo.
+      value: 'Welcome to the second playtest!
 
 
-        Do your best to
-        defeat the waves of enemies!
+        Do your best to get through
+        the level.
 
 
-        Like before, you can reference the
-        game controls at any time by pressing "Esc" on your keyboard.'
+        Reference the controls at any time by pressing ESC on
+        your keyboard.'
       objectReference: {fileID: 0}
     - target: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
       propertyPath: nextScene
       value: CombinedDemo
+      objectReference: {fileID: 0}
+    - target: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
+      propertyPath: surveyLink
+      value: https://www.rngdle.com/
       objectReference: {fileID: 0}
     - target: {fileID: 5084014655599920690, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
       propertyPath: m_Name
@@ -13312,6 +13353,17 @@ Transform:
   - {fileID: 1939730297}
   m_Father: {fileID: 399465149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1716938237 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3356588384236172527, guid: 89e1a8b6492a75245aa8357be939f287, type: 3}
+  m_PrefabInstance: {fileID: 969588162}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 192e6a4f22d8cf146b498f539bbe238b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1735871190
 PrefabInstance:
   m_ObjectHideFlags: 0

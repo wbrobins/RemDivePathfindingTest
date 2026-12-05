@@ -35,4 +35,9 @@ public class TutorialHandler : MonoBehaviour
             currObj.SetButtonToLink();
         }
     }
+
+    public void GoToLink(bool pGoToLink)
+    {
+        goToLink = pGoToLink;
+    }
 }
