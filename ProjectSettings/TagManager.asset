@@ -12,6 +12,7 @@ TagManager:
   - LoS
   - CameraHolder
   - Building
+  - Barrier
   layers:
   - Default
   - TransparentFX
