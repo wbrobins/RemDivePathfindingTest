@@ -56,4 +56,23 @@ public class MusicManager : MonoBehaviour
     public void UnregisterCombatant() => combatants = Mathf.Max(0, combatants - 1);
 
     public void SetVolume(float v) => volume = Mathf.Clamp01(v);
+
+    public void SetCalmTrack(AudioClip calm)
+    {
+        calmSource.clip = calm;
+        calmSource.Stop();
+    }
+
+    public void SetCombatTrack(AudioClip combat)
+    {
+        combatSource.clip = combat;
+        combatSource.Stop();
+    }
+
+    public void RestartPlayer()
+    {
+        double startTime = AudioSettings.dspTime + 0.1;
+        calmSource.PlayScheduled(startTime);
+        combatSource.PlayScheduled(startTime);
+    }
 }
