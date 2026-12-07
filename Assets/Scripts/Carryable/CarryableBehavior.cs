@@ -165,7 +165,7 @@ public class CarryableBehavior : MonoBehaviour
                     Explode();
                 }
             }
-            else if (collision.transform.CompareTag("Ground") && Carryable.Explodable)
+            else if ((collision.collider.gameObject.CompareTag("Ground") || collision.collider.gameObject.CompareTag("Wall")) && Carryable.Explodable)
             {
                 Explode();
             }
